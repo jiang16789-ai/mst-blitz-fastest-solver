@@ -12,6 +12,7 @@ the cheapest constant-factor route in pure Python, and exact for weights up to
 
 import os
 import sys
+from operator import itemgetter
 
 
 def find_input_dir() -> str:
@@ -43,7 +44,10 @@ def mst_total(n: int, edges) -> int:
     """Exact MST total, or -1 when fewer than n-1 edges can join all vertices."""
     if n <= 1:
         return 0
-    edges.sort()
+    # Sort on the weight alone: with the equal weights this bounty's tests are full
+    # of, comparing each pair's endpoints too (a plain tuple sort's tie-break) costs
+    # time no answer needs, and the order among equal weights cannot change the total.
+    edges.sort(key=itemgetter(0))
     parent = [-1] * n  # a root holds minus its component size; others hold their parent
     total = 0
     used = 0

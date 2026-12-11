@@ -35,7 +35,8 @@ directories for a local run.
 - all 7 public examples and the practice test: answers equal the kit's reference, 0 failures
 - 400 random small graphs (loops, repeated edges, weight `2**62 - 1`): agree with Prim
 - 50,000 vertices / 100,000 edges, weights up to `2**62 - 1`: 0.07 s wall, 0.06 s user
-- 27,720 vertices / 87,120 edges, weights 1-3 with many equal weights: 0.06 s wall
+- 27,720 vertices / 87,120 edges, weights 1-3 with many equal weights: 0.04 s wall
+  (sorting on the weight alone, `itemgetter(0)`, cut this case from 0.06 s)
 - a 49,800-vertex chain with rising weights plus 9,201 heavier edges: 0.04 s wall
 
 ---
